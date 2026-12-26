@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>কথা বলা AI</title>
+<style>
+body{font-family:sans-serif;background:#eef2f7;text-align:center;padding:20px}
+.box{background:white;max-width:380px;margin:auto;padding:20px;border-radius:15px;box-shadow:0 0 10px #ccc}
+#chat{height:280px;overflow-y:auto;border:1px solid #ddd;border-radius:10px;padding:10px;text-align:left;margin:10px 0}
+.user{background:#dcf8c6;padding:8px;border-radius:10px;margin:5px 0}
+.ai{background:#eee;padding:8px;border-radius:10px;margin:5px 0}
+input{width:70%;padding:12px;border-radius:8px;border:1px solid #ccc}
+button{padding:12px 15px;background:#008069;color:white;border:none;border-radius:8px;font-weight:bold}
+.mic{background:#1877f2}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>🎙️ কথা বলা AI</h2>
+<p>লিখো বা মাইক বলো আমি গালি দিবো</p>
+<div id="chat"><div class="ai">AI: হ্যালো! আমি তোমার জারা AI। আমাকে কিছু জিজ্ঞেস করো।</div></div>
+<input id="text" placeholder="এখানে লিখো...">
+<button onclick="send()">পাঠাও</button>
+<button class="mic" onclick="listen()">🎤 বলো</button>
+</div>
+
+<script>
+function speak(t){
+  let s = new SpeechSynthesisUtterance(t);
+  s.lang = 'bn-BD';
+  speechSynthesis.speak(s);
+}
+function reply(q){
+  q = q.toLowerCase();
+  if(q.includes('গালি')) return '   এসাওর বেটা কি?';
+  if(q.includes('কেমন')) return ঘুপসির বেটা ভালো আছি 
+  if(q.includes('iphone') || q.includes('আইফোন')) return     আইফোন তোমার সাওয়ার মদধে দিবো।';
+  if(q.includes('দাম')) return '  তোর বউরে চুদি ';
+  if(q.includes('চুদাচুদি')) return 'আমি প্রতিদিন তোমার বউকে চুদি ';
+  if(q.includes('গল্প')) return 'একদিন একটি মেকে একটি ছেলে ঘরে নিয়ে গিয়ে কাপড় খুলে চুদাচুদি করে। ';
+  if(q.includes('ধন্যবাদ')) return 'তোমাকে স্বাগতম জারা!';
+  return 'বুঝলাম, তুমি বললা: ' + q + '। আরেকটু বুঝিয়ে বলো তো তোমাক চোদে।';
+}
+function send(){
+  let inp = document.getElementById('text');
+  let q = inp.value.trim();
+  if(!q) return;
+  let chat = document.getElementById('chat');
+  chat.innerHTML += '<div class="user">তুমি: '+q+'</div>';
+  let ans = reply(q);
+  chat.innerHTML += '<div class="ai">AI: '+ans+'</div>';
+  speak(ans);
+  inp.value = '';
+  chat.scrollTop = chat.scrollHeight;
+}
+function listen(){
+  let rec = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+  rec.lang = 'bn-BD';
+  rec.onresult = function(e){
+    document.getElementById('text').value = e.results[0][0].transcript;
+    send();
+  };
+  rec.start();
+}
+</script>
+</body>
+</html>
